@@ -65,6 +65,10 @@ ENV POSTGIS_VERSION=3.5 \
 WORKDIR /builddeps
 RUN bash base.sh
 
+COPY build_scripts/install_additional_extensions.sh build_scripts/read_stackgres_extensions.py /builddeps/
+WORKDIR /builddeps
+RUN bash /builddeps/install_additional_extensions.sh
+
 # Install wal-g
 COPY --from=dependencies-builder /builddeps/wal-g /usr/local/bin/
 
